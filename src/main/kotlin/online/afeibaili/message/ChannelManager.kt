@@ -33,7 +33,6 @@ object ChannelManager {
             else removedSet.add(it)
         }
         map[name]!!.set.removeAll(removedSet)
-        if (isEmpty(name)) clearHistory(name)
     }
 
     /**
@@ -47,7 +46,6 @@ object ChannelManager {
             else removedSet.add(it)
         }
         map[name]!!.set.removeAll(removedSet)
-        if (isEmpty(name)) clearHistory(name)
     }
 
     fun sendSingleSession(session: Session, message: String) {

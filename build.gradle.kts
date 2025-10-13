@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "online.afeibaili"
-version = "1.1.0"
+version = "1.1.0-account"
 description = "MessageForwarding"
 
 java {

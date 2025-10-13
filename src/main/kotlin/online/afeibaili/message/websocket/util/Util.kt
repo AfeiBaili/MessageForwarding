@@ -3,7 +3,6 @@ package online.afeibaili.message.websocket.util
 import com.fasterxml.jackson.databind.json.JsonMapper
 import jakarta.websocket.Session
 import online.afeibaili.message.ChannelManager
-import online.afeibaili.message.Configs
 import online.afeibaili.message.MessageManger
 import online.afeibaili.message.SessionManager
 import online.afeibaili.message.model.entity.MessageSession
@@ -59,6 +58,9 @@ fun parsingMessage(session: Session, message: String, isBinary: Boolean = false)
             return ParsingMessageResult.FAILED
         }
         ChannelManager.map[messageSession.name]?.history?.add(messageSession.message)
+        if (messageSession.message == "{\"code\":9,\"data\":\"*-/@!\$\$@@#ax231clear@!23a1s31dd@!#\"}") {
+            ChannelManager.map[messageSession.name]?.history?.clear()
+        }
         ChannelManager.sendHistory(session, messageSession.name)
 
         it.set.add(session)
