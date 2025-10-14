@@ -61,8 +61,10 @@ object ChannelManager {
         map[name]?.let { it ->
             if (!it.set.contains(session)) {
                 map[name]?.history?.forEach { message ->
-                    if (isBinary) sendTextToSingleSession(session, message)
-                    else sendBinaryToSingleSession(session, message)
+                    if (isBinary)
+                        sendBinaryToSingleSession(session, message)
+                    else
+                        sendTextToSingleSession(session, message)
                 }
             }
         }
