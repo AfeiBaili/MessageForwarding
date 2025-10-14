@@ -61,7 +61,7 @@ fun parsingMessage(session: Session, message: String, isBinary: Boolean = false)
         if (messageSession.message == "{\"code\":9,\"data\":\"*-/@!\$\$@@#ax231clear@!23a1s31dd@!#\"}") {
             ChannelManager.map[messageSession.name]?.history?.clear()
         }
-        ChannelManager.sendHistory(session, messageSession.name)
+        ChannelManager.sendHistory(session, messageSession.name, isBinary)
 
         it.set.add(session)
         SessionManager.allMap.put(session, messageSession.name)
