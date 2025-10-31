@@ -57,12 +57,14 @@ fun parsingMessage(session: Session, message: String, isBinary: Boolean = false)
             )
             return ParsingMessageResult.FAILED
         }
-        ChannelManager.map[messageSession.name]?.history?.add(messageSession.message)
         if (messageSession.message == "{\"code\":9,\"data\":\"*-/@!\$\$@@#ax231clear@!23a1s31dd@!#\"}") {
             ChannelManager.map[messageSession.name]?.history?.clear()
         }
+        if (!(messageSession.message == "/init" || messageSession.message == "\"/init\"")) {
+            ChannelManager.map[messageSession.name]?.history?.add(messageSession.message)
+        }
+        logger.info("收到频道${messageSession.name}消息：${messageSession.message}")
         ChannelManager.sendHistory(session, messageSession.name, isBinary)
-
         it.set.add(session)
         SessionManager.allMap.put(session, messageSession.name)
         //发送模块、如果是二进制就进行压缩

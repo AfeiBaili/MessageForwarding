@@ -15,7 +15,11 @@ import kotlin.test.Test
 class TestFun {
     @Test
     fun testFun() {
-        println(getToken(Account("xxx", "xxx", "")))
+        val listOf: MutableList<Int> = mutableListOf(1, 2, 3, 4, 5)
+        listOf.let {
+            it.removeIf { it % 2 == 0 }
+        }
+        println(listOf)
     }
 
 }
